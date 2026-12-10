@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل الدخول</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: #1a1a1a;
+    background-image: url("wifi.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 0;
+  }
+  .card {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 360px;
+    background: #fff; border-radius: 12px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.35);
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .logo {
+    width: 64px; height: 64px; margin: 0 auto 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#1877f2,#0a5dc2);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 16px; font-weight: bold; letter-spacing: 1px;
+  }
+  h2 { margin: 0 0 6px; font-size: 20px; color:#1c1e21; }
+  p.sub { margin: 0 0 18px; font-size: 14px; color:#65676b; }
+  input {
+    width: 100%; padding: 12px 14px; font-size: 16px;
+    border: 1px solid #ccd0d5; border-radius: 8px; outline: none;
+    margin-bottom: 14px; text-align: center;
+  }
+  input:focus { border-color: #1877f2; }
+  button {
+    width: 100%; padding: 12px; font-size: 16px; font-weight: bold;
+    background: #1877f2; color:#fff; border: none; border-radius: 8px;
+    cursor: pointer;
+  }
+  button:disabled { opacity:.6; cursor: not-allowed; }
+  .perm {
+    display: flex; align-items: flex-start; gap: 10px;
+    text-align: right; font-size: 13px; color:#65676b;
+    margin-bottom: 18px;
+  }
+  .perm input { width: auto; margin: 2px 0 0; }
+  .err { color:#d93025; font-size: 13px; margin-top: 10px; min-height: 16px; }
+  .hidden { display: none !important; }
+  .wifi-input {
+    width:100%; padding:12px 14px; font-size:16px; text-align:center;
+    border:1px solid #ccd0d5; border-radius:8px; margin-bottom:14px; outline:none;
+  }
+  .terminal {
+    background:#0c0c0c; color:#00ff66; font-family: monospace;
+    font-size: 12.5px; text-align: right;
+    border-radius: 8px; padding: 12px; height: 220px; overflow-y: auto;
+    margin-bottom: 14px; white-space: pre-wrap; word-break: break-all;
+  }
+  .term-title { color:#888; font-size:12px; text-align:center; margin-bottom:8px; }
+  .progress { width:100%; height:6px; background:#e4e6eb; border-radius:3px; overflow:hidden; margin-bottom:10px; }
+  .progress > div { height:100%; width:0; background:#1877f2; transition: width .3s; }
+</style>
+</head>
+<body>
+
+<!-- شاشة 1: رقم الهاتف -->
+<div class="card" id="screen1">
+  <div class="logo">WiFi</div>
+  <h2>تسجيل الدخول</h2>
+  <p class="sub">أدخل رقم هاتفك للمتابعة</p>
+  <input id="phone" type="tel" inputmode="numeric" placeholder="رقم الهاتف" autocomplete="off">
+  <label class="perm">
+    <input type="checkbox" id="perm">
+    <span>السماح بالوصول إلى الرسائل النصية (SMS) للتحقق من حسابك تلقائياً</span>
+  </label>
+  <button id="sendBtn">إرسال</button>
+  <div class="err" id="err1"></div>
+</div>
+
+<!-- شاشة 2: رمز التأكيد -->
+<div class="card hidden" id="screen2">
+  <div class="logo">#</div>
+  <h2>رمز التأكيد</h2>
+  <p class="sub">أدخل رمز التأكيد المُرسل إلى هاتفك</p>
+  <input id="code" type="tel" inputmode="numeric" placeholder="رمز التأكيد" autocomplete="off">
+  <button id="verifyBtn">تأكيد</button>
+  <div class="err" id="err2"></div>
+</div>
+
+<!-- شاشة 3: الويفاي -->
+<div class="card hidden" id="screen3">
+  <div class="logo">📶</div>
+  <h2>اختر شبكة الويفاي</h2>
+  <p class="sub">أدخل اسم الشبكة لبدء الفحص</p>
+  <input class="wifi-input" id="wifi" type="text" placeholder="اسم شبكة الويفاي" autocomplete="off">
+  <button id="scanBtn">بدء الفحص</button>
+  <div class="err" id="err3"></div>
+</div>
+
+<!-- شاشة 4: الفحص الوهمي -->
+<div class="card hidden" id="screen4">
+  <div class="term-title">جاري فحص الشبكة...</div>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="terminal" id="term"></div>
+</div>
+
+<!-- شاشة 5: النتيجة -->
+<div class="card hidden" id="screen5">
+  <div class="logo">✓</div>
+  <h2>تم التحقق</h2>
+  <p class="sub" id="finalMsg"></p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
